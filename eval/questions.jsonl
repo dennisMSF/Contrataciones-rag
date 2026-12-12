@@ -1,0 +1,22 @@
+{"id": "q01", "question": "¿Qué es la suspensión perfecta de labores?", "gold": ["lpcl:art11"], "tags": ["suspension"]}
+{"id": "q02", "question": "¿Cuál es la diferencia entre suspensión perfecta e imperfecta?", "gold": ["lpcl:art11"], "tags": ["suspension"]}
+{"id": "q03", "question": "¿Qué causas de suspensión del contrato de trabajo reconoce la ley?", "gold": ["lpcl:art12"], "tags": ["suspension"]}
+{"id": "q04", "question": "¿Las vacaciones suspenden el contrato de trabajo y se sigue pagando al trabajador?", "gold": ["lpcl:art12", "lpcl:art11"], "tags": ["suspension", "vacaciones"]}
+{"id": "q05", "question": "¿Puedo suspender a mis trabajadores por caso fortuito o fuerza mayor? ¿Por cuánto tiempo?", "gold": ["lpcl:art15"], "tags": ["suspension", "caso_fortuito"]}
+{"id": "q06", "question": "¿Necesito autorización previa de la Autoridad de Trabajo para suspender por fuerza mayor?", "gold": ["lpcl:art15"], "tags": ["suspension", "caso_fortuito"]}
+{"id": "q07", "question": "Si la Autoridad de Trabajo declara improcedente la suspensión, ¿qué pasa con los pagos?", "gold": ["lpcl:art15"], "tags": ["suspension", "caso_fortuito"]}
+{"id": "q08", "question": "¿Puedo suspender a mis trabajadores por el Fenómeno El Niño?", "gold": ["fen2026:art6", "lpcl:art15"], "tags": ["fen"]}
+{"id": "q09", "question": "¿Qué medidas tengo que agotar antes de llegar a la suspensión perfecta por El Niño?", "gold": ["fen2026:art6"], "tags": ["fen"]}
+{"id": "q10", "question": "¿El decreto del FEN aplica a los trabajadores del Estado (régimen CAS o público)?", "gold": ["fen2026:art3"], "tags": ["fen", "ambito"]}
+{"id": "q11", "question": "¿Qué se considera un acontecimiento derivado del Fenómeno El Niño?", "gold": ["fen2026:art4"], "tags": ["fen"]}
+{"id": "q12", "question": "Si mis trabajadores llegan tarde por el FEN, ¿los puedo sancionar?", "gold": ["fen2026:art5"], "tags": ["fen"]}
+{"id": "q13", "question": "¿Qué debo comunicar a mis trabajadores antes de aplicar una medida por El Niño?", "gold": ["fen2026:art6"], "tags": ["fen"]}
+{"id": "q14", "question": "¿Hasta cuándo dura la medida laboral por El Niño?", "gold": ["fen2026:art6"], "tags": ["fen"]}
+{"id": "q15", "question": "¿Las medidas por El Niño afectan la libertad sindical o los convenios colectivos?", "gold": ["fen2026:art6"], "tags": ["fen", "sindical"]}
+{"id": "q16", "question": "¿Qué es la inhabilitación que suspende la relación laboral?", "gold": ["lpcl:art14"], "tags": ["suspension"]}
+{"id": "q17", "question": "¿Cuándo se extingue el contrato de trabajo?", "gold": ["lpcl:art16"], "tags": ["extincion"]}
+{"id": "q18", "question": "¿Cuál es el período de prueba?", "gold": ["lpcl:art10"], "tags": ["contrato"]}
+{"id": "q19", "question": "¿Qué causas justas de despido relacionadas con la capacidad del trabajador existen?", "gold": ["lpcl:art23"], "tags": ["despido"]}
+{"id": "q20", "question": "¿Cuánto me corresponde de CTS si me despiden?", "gold": [], "tags": ["fuera_de_alcance"]}
+{"id": "q21", "question": "¿Cuántos días de vacaciones me corresponden por ley?", "gold": [], "tags": ["fuera_de_alcance"]}
+{"id": "q22", "question": "¿Cómo se contrata a una empresa por licitación con el Estado?", "gold": [], "tags": ["fuera_de_alcance"]}
