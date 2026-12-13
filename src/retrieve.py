@@ -1,18 +1,22 @@
-"""Recuperación léxica BM25 implementada sin dependencias.
+"""Recuperación léxica BM25 implementada en Python.
 
-Es la línea base: antes de añadir embeddings o búsqueda híbrida, se mide
-qué tan bien encuentra los artículos correctos para cada pregunta.
+Opcionalmente normaliza cada palabra con el stemmer Snowball en español
+(nltk), así "suspender", "suspende" y "suspendido" comparten raíz.
+La versión sin stemming se conserva como línea base para comparar.
 """
 import math
 import re
 import unicodedata
 from collections import Counter
 
+from nltk.stem.snowball import SnowballStemmer
+
 STOP = set(
     "de la el en y a los las del que se por con para un una al lo como o su sus "
     "es son ser no mas u le si sin ante y e cual cuales cuando hay tiene tengo "
     "puedo puede pueden mi mis mis".split()
 )
+_STEMMER = SnowballStemmer("spanish")
 
 
 def normalize(text: str) -> str:
@@ -20,20 +24,19 @@ def normalize(text: str) -> str:
     return "".join(ch for ch in text if not unicodedata.combining(ch))
 
 
-def tokens(text: str):
+def tokens(text: str, stem: bool = False):
     out = []
     for t in re.findall(r"[a-z0-9]+", normalize(text)):
-        if t in STOP:
+        if t in STOP or not (len(t) > 1 or t.isdigit()):
             continue
-        if len(t) > 1 or t.isdigit():
-            out.append(t)
+        out.append(_STEMMER.stem(t) if stem and not t.isdigit() else t)
     return out
 
 
 class BM25:
-    def __init__(self, docs, k1: float = 1.5, b: float = 0.75):
-        self.k1, self.b = k1, b
-        self.docs = [tokens(d) for d in docs]
+    def __init__(self, docs, k1: float = 1.5, b: float = 0.75, stem: bool = False):
+        self.k1, self.b, self.stem = k1, b, stem
+        self.docs = [tokens(d, stem) for d in docs]
         self.N = len(self.docs)
         self.tf = [Counter(d) for d in self.docs]
         self.dl = [len(d) for d in self.docs]
@@ -48,7 +51,7 @@ class BM25:
 
     def scores(self, query: str):
         out = [0.0] * self.N
-        for term in set(tokens(query)):
+        for term in set(tokens(query, self.stem)):
             idf = self.idf(term)
             for i, tf in enumerate(self.tf):
                 f = tf.get(term, 0)

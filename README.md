@@ -3,8 +3,8 @@
 Proyecto para explicar derechos laborales y cuándo aplican (o no) las figuras del régimen
 privado, con respuestas citadas a artículos oficiales.
 
-**Estado:** fase 0. Corpus inicial, chunking por artículo, recuperación BM25 de línea base y set de evaluación.
-Todavía no hay generación de respuestas ni interfaz.
+**Estado:** fase 0. Corpus inicial, chunking por artículo, recuperación BM25 con stemming
+y set de evaluación. Todavía no hay generación de respuestas ni interfaz.
 
 ## Alcance
 
@@ -14,8 +14,8 @@ Se toma "contrataciones" como contratación laboral:
 - Caso fortuito, fuerza mayor y medidas por el Fenómeno El Niño (FEN).
 - Extinción, período de prueba y despido (en lo que está en el corpus).
 
-Fuera del corpus por ahora: régimen público (CAS / Servir), contratación pública del Estado
-y CTS, vacaciones (DL 713) y otras normas complementarias. Las preguntas sobre esos temas
+Fuera del corpus por ahora: régimen público (CAS / Servir), contratación pública del Estado,
+CTS, vacaciones (DL 713) y otras normas complementarias. Las preguntas sobre esos temas
 deben responder "no encuentro esto en las normas cargadas".
 
 ## Fuentes
@@ -30,44 +30,46 @@ Los textos originales están en `data/raw/` y el texto extraído en `data/txt/`.
 ## Estructura
 
 ```
-data/raw/         PDF y HTML originales (no editar)
-data/txt/         texto extraído
-data/chunks.jsonl un fragmento por artículo (generado)
-src/chunk_laws.py divide las normas por artículo
-src/retrieve.py   BM25 sin dependencias
-src/eval_retrieval.py mide la recuperación
+data/raw/            PDF y HTML originales (no editar)
+data/txt/            texto extraído
+data/chunks.jsonl    un fragmento por artículo (generado, no se versiona)
+src/chunk_laws.py    divide las normas por artículo
+src/retrieve.py      BM25 con stemming opcional (Snowball en español, nltk)
+src/eval_retrieval.py mide la recuperación con y sin stemming
 eval/questions.jsonl preguntas con los artículos que deben recuperarse
 ```
 
 ## Cómo correrlo
 
-Requiere Python 3.10 o superior. No hay dependencias externas todavía.
+Requiere Python 3.12 o superior y [uv](https://docs.astral.sh/uv/). No hace falta activar el entorno virtual:
+`uv run` usa `.venv` del proyecto.
 
 ```bash
-python3 src/chunk_laws.py
-python3 src/eval_retrieval.py
+uv sync
+uv run python src/chunk_laws.py
+uv run python src/eval_retrieval.py
 ```
 
-## Resultado de la línea base (BM25)
+## Resultados de recuperación
 
-| Métrica | Valor |
-|---|---|
-| hit@3 | 10/19 = 0.53 |
-| hit@5 | 12/19 = 0.63 |
-| MRR | 0.40 |
+| Modo | hit@3 | hit@5 | MRR |
+|---|---|---|---|
+| BM25 base | 0.53 | 0.63 | 0.40 |
+| BM25 + stemming | 0.68 | 0.74 | 0.53 |
 
-Las 22 preguntas: 19 en alcance y 3 fuera de alcance.
+Las preguntas: 19 en alcance y 3 fuera de alcance. Con stemming, 7 preguntas mejoran o entran al top 5
+(q02, q04, q10, q11, q13, q14, q15). Dos empeoran: q05 baja de la posición 2 a la 3, y q12 sale del top 5.
 
-### Fallas observadas
+### Fallas que siguen abiertas
 
-1. **Sin normalización morfológica.** "suspender", "suspende" y "suspensión" son tokens distintos (q08, q09).
-2. **Vocabulario que no coincide.** La pregunta sobre suspensión perfecta recupera el art. 15 y no el art. 11, porque el art. 11 usa "imperfecto", no "perfecta" (q01, q02).
-3. **Paráfrasis.** "extingue" no coincide con "extinción" (q17), y "comunicar" no aparece en el artículo esperado (q13).
-4. **Fuera de alcance sin salida.** Las preguntas fuera del corpus obtienen scores de 5.1 a 7.5. Con BM25 no hay un umbral obvio para decir "no lo sé".
+1. **Sustantivo y verbo no coinciden.** "suspender" queda como `suspend`, pero "suspensión" queda como `suspension` (q01, q02, q08).
+2. **Vocabulario distinto.** La pregunta sobre suspensión perfecta recupera el art. 15 en vez del art. 11, porque el art. 11 dice "imperfecto" (q01).
+3. **Paráfrasis.** "extingue" no coincide con "extinción" (q17). En q12, "llegan tarde" y "sancionar" no aparecen en el art. 5 del decreto, que dice "tolerancia en el ingreso" y "falta disciplinaria".
+4. **Fuera de alcance sin salida.** Las preguntas fuera del corpus obtienen scores de 4.5 a 6.6. Con BM25 no hay un umbral claro para decir "no lo sé".
 
 ### Siguientes pasos
 
-1. Stemming español (Snowball) y medir el cambio.
+1. ~~Stemming español (Snowball) y medir el cambio.~~ Hecho en `feature/recuperacion-stemming`.
 2. Embeddings multilingües (`multilingual-e5` o `bge-m3`) y búsqueda híbrida con RRF.
 3. Reranker sobre el top 20.
 4. Generación con citas al artículo y regla de "no encontrado" calibrada con el set de evaluación.
